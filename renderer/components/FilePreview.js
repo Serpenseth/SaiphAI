@@ -5,183 +5,14 @@ import {
   UuidGenerator
 } from '../utility/utilities.js';
 
-const Backend = {
-  async readFile(filePath) {
-    return window.electronAPI.readFile(filePath);
-  },
-}
+import { FileHandler } from './FilePreview/Backend/FileHandler.js';
+import { ImageHandler } from './FilePreview/Backend/ImageHandler.js';
 
-const PathUtils = {
-  getExt(filePath) {
-    const extension = filePath.split('.').pop().toLowerCase();
-    const extToLang = {
-      js: 'javascript', ts: 'typescript', jsx: 'javascript',
-      tsx: 'typescript', py: 'python', pyw: 'python', java: 'java',
-      c: 'c', cpp: 'cpp', cs: 'csharp',
-      html: 'xml', css: 'css', json: 'json',
-      md: 'markdown',xml: 'xml', yml: 'yaml',
-      yaml: 'yaml', sh: 'bash', sql: 'sql',
-      php: 'php', rb: 'ruby', go: 'go',
-      rs: 'rust', kt: 'kotlin', swift: 'swift',
-      scala: 'scala', r: 'r', lua: 'lua',
-    };
-
-    const language = extToLang[extension] || extension || 'plaintext';
-    return language;
-  },
-}
-
-const ImageHandler = {
-  async clean(imagePath) {
-    return window.electronAPI.cleanImage(imagePath);
-  },
-
-  async isImage(filePath) {
-    return window.electronAPI.isImage(filePath);
-  },
-}
-
-const PreviewModal = {
-  createFilePreview(language, highlighted) {
-    const fileElement = document.createElement('div');
-    fileElement.id = 'expanded-file-contents';
-    fileElement.className = 'expanded-file-contents';
-    fileElement.innerHTML = `<pre><code class="hljs language-${language}">${highlighted}</code></pre>`
-
-    if (DomQuery.getElement('close-preview')) {
-      DomQuery.removeElement('close-preview');
-    }
-
-    const closeBtn = document.createElement('button');
-    closeBtn.id = 'close-preview';
-    closeBtn.textContent = 'X';
-    closeBtn.className = 'close-preview';
-
-    DomQuery.getElement('display-selected-files').appendChild(closeBtn);
-
-    return fileElement;
-  },
-
-  createImagePreview(imageBlob) {
-    const imageElement = document.createElement('img');
-    imageElement.id = 'expanded-file-contents';
-    imageElement.className = 'expanded-image-contents';
-    imageElement.setAttribute("src", imageBlob);
-    imageElement.onload = () => URL.revokeObjectURL(imageElement.src);
-
-    if (DomQuery.getElement('close-preview')) {
-      DomQuery.removeElement('close-preview');
-    }
-
-    const closeBtn = document.createElement('button');
-    closeBtn.id = 'close-preview';
-    closeBtn.textContent = 'X';
-    closeBtn.className = 'close-preview';
-
-    DomQuery.getElement('display-selected-files').appendChild(closeBtn);
-
-    return imageElement;
-  },
-
-}
-
-const FilePreviewButton = {
-  create(id, fileName, fileType) {
-    const imgStyles = 'height: 16px; width: 16px; margin-left: 0; margin-right: 5px';
-
-    const imgType = fileType === 'file'
-      ? '../assets/text-file.png'
-       : '../assets/image-file.png';
-
-    return `
-      <button id='file-preview-${id}' class='chat-action chat-file-item'>
-        <img style="${imgStyles}" src="${imgType}"></img>
-        ${fileName}
-      </button>
-    `;
-  },
-
-  createCloseButton(id) {
-    return `
-      <button id='close-btn-${id}' class='chat-action preview-file-close'>
-        x
-      </button>`;
-  },
-}
-
-const imageURLHandler = {
-  create(source, imageType) {
-    const type = `image/${imageType}`;
-    const blob = new Blob([new Uint8Array(source)], { type: type });
-
-    return { url: URL.createObjectURL(blob), blob: blob }
-  },
-}
-
-const Ui = {
-  showFilePreviewContainer(id, state) {
-    const panel =  DomQuery.getElement(`user-prompt-${id}`);
-
-    panel.style.borderTop = state === true ? 'none' : '';
-    panel.style.borderRadius = state === true ? '0' : '';
-    DomQuery.showElement(`chat-file-container-${id}`, state);
-  },
-
-  showPreviewModal(state) {
-    DomQuery.toggleVisibility('display-selected-files', state);
-    DomQuery.showElement('display-selected-files', state);
-  },
-
-  clearFilePreviewContent() {
-    DomQuery.updateInnerHTML('expand-uploaded-contents', '');
-  },
-
-  removeFilePreviewButton(fullTabID) {
-    const id = StringUtils.getRawID(fullTabID);
-    DomQuery.removeElement(`file-preview-${id}`);
-  },
-
-  convertHTMLToDOM(buttonHTML) {
-    return DomQuery.htmlTemplateToDOM(buttonHTML).firstElementChild;
-  },
-
-  addButtonToFileContainer(id, buttonHTML) {
-    const dom = Ui.convertHTMLToDOM(buttonHTML);
-    DomQuery.appendChild(`chat-file-container-${id}`, dom);
-  },
-
-  addCloseButton(id, buttonHTML) {
-    const dom = Ui.convertHTMLToDOM(buttonHTML);
-    DomQuery.appendChild(`file-preview-${id}`, dom);
-  },
-
-  destroyFilePreviewContainer(fullTabID) {
-    const id = StringUtils.getRawID(fullTabID);
-    const container = DomQuery.getElement(`chat-file-container-${id}`);
-    const allAttachedFiles = container.querySelectorAll('.chat-file-item');
-
-    if (allAttachedFiles) {
-      Controller.abort(id);
-      Array.from(allAttachedFiles).forEach(el => el.remove());
-
-      this.showFilePreviewContainer(id, false);
-    }
-  },
-}
-
-/*
-const HoverState = {
-  hovering: false,
-
-  set(state) {
-    HoverState.hovering = state;
-  },
-
-  get() {
-    return HoverState.hovering;
-  },
-}
-*/
+import { PathUtils } from './FilePreview/PathUtils.js';
+import { PreviewModal } from './FilePreview/PreviewModal.js';
+import { FilePreviewButton } from './FilePreview/FilePreviewButton.js';
+import { imageURLHandler } from './FilePreview/imageURLHandler.js';
+import { Ui } from './FilePreview/Ui.js';
 
 const TimeoutHandler = {
   showTimeout: null,
@@ -399,7 +230,7 @@ const FilePreviewManager = {
 
     let highlighted = null;
     const fullName = filePath + fileName;
-    const fileContents =  await Backend.readFile(fullName);
+    const fileContents =  await FileHandler.readFile(fullName);
     const language = PathUtils.getExt(fileName);
 
     try {
