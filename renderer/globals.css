@@ -208,7 +208,7 @@ select > option {
 
 .content {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   flex: 1;
   overflow: hidden;
   background: var(--bg-primary);
