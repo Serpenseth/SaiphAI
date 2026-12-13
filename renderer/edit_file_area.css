@@ -3,7 +3,6 @@
   flex-direction: column;
 }
 
-.tabRA,
 .file-tab {
   padding: 0.75rem;
   cursor: pointer;
@@ -12,19 +11,18 @@
   align-items: center;
   user-select: none;
   border-radius: 2px 2px 0 0;
-  z-index: 41;
   width: auto;
 }
 
-.tabRA:hover,
 .file-tab:hover {
   background: var(--bg-tertiary);
 }
 
-.tabRA.active,
 .file-tab.active {
   background: rgba(26, 116, 158, 0.3);
-  border-bottom: 2px solid rgba(196, 217, 220);
+  border-top: 3px solid #5BA2C2;
+  border-left: 1px solid rgba(236, 235, 234, 0.05);
+  border-right: 1px solid rgba(236, 235, 234, 0.05);
 }
 
 .floating-window {
