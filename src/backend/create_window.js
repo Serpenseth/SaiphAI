@@ -1,4 +1,4 @@
-const { BrowserWindow } = require('electron');
+const { BrowserWindow, shell } = require('electron');
 const path = require('node:path');
 
 function createWindow() {
@@ -13,6 +13,10 @@ function createWindow() {
         },
     });
     mainWindow.loadFile(path.join(path.dirname(__dirname), 'frontend', 'index.html'));
+    mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+        shell.openExternal(url);
+        return { action: 'deny' };
+    });
     //mainWindow.setMenuBarVisibility(false);
     return mainWindow;
 }
