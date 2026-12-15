@@ -101,5 +101,5 @@ export {
     setElementBorder,
     htmlTemplateToDOM,
     getAllElementSelector,
-    updateElementText,
+    setElementBorder,
 };
