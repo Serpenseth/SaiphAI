@@ -81,13 +81,6 @@ function getAllElementSelector(selector) {
     return document.querySelectorAll(selector);
 }
 
-function updateElementText(element, newText) {
-    const el = getElement(element);
-    if (el) {
-        element.innerText = newText;
-    }
-}
-
 export {
     getElement,
     showElement,
