@@ -29,6 +29,13 @@ function removeElement(element) {
     }
 }
 
+function updateElementText(element, newText) {
+    const el = getElement(element);
+    if (el) {
+        el.textContent = newText;
+    }
+}
+
 function appendChild(parentElement, child) {
     parentElement.appendChild(child);
 }
@@ -45,6 +52,13 @@ function setElementWidth(element, newWidth) {
     const el = getElement(element);
     if (el) {
         el.style.width = newWidth;
+    }
+}
+
+function setElementBorder(element, newBorder) {
+    const el = getElement(element);
+    if (el) {
+        el.style.border = newBorder;
     }
 }
 
@@ -67,15 +81,25 @@ function getAllElementSelector(selector) {
     return document.querySelectorAll(selector);
 }
 
+function updateElementText(element, newText) {
+    const el = getElement(element);
+    if (el) {
+        element.innerText = newText;
+    }
+}
+
 export {
     getElement,
     showElement,
     toggleVisibility,
     removeElement,
+    updateElementText,
     appendChild,
     prependChild,
     appendAsFirstChild,
     setElementWidth,
+    setElementBorder,
     htmlTemplateToDOM,
-    getAllElementSelector
+    getAllElementSelector,
+    updateElementText,
 };
