@@ -94,5 +94,4 @@ export {
     setElementBorder,
     htmlTemplateToDOM,
     getAllElementSelector,
-    setElementBorder,
 };
