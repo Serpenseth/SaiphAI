@@ -4,6 +4,8 @@ const {
   sendChat,
   supportsVision,
   getModels,
+  downloadModel,
+  abortModelDownload,
 } = require("./ollama_ipc.js");
 
 module.exports = {
@@ -12,5 +14,7 @@ module.exports = {
     ipcMain.handle("send-chat", sendChat);
     ipcMain.handle("supports-vision", supportsVision);
     ipcMain.handle("get-ollama-models", getModels);
+    ipcMain.handle('download-ollama-model', downloadModel);
+    ipcMain.handle('abort-ollama-model-dl', abortModelDownload);
   },
 }
