@@ -16,7 +16,7 @@ function registerDocumentClickEvent(fn) {
 function registerInputEvent(element, fn, abortSignal) {
     const el = getElement(element);
     if (el) {
-        el.addEventListener('keydown', fn, { signal: abortSignal });
+        el.addEventListener('input', fn, { signal: abortSignal });
     }
 }
 
