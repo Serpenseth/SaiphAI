@@ -6,6 +6,11 @@ contextBridge.exposeInMainWorld("ollamaAPI", {
   supportsVision: (model) => ipcRenderer.invoke("supports-vision", model),
   isLoggedIn: () => ipcRenderer.invoke("is-logged-in-to-ollama"),
   getModels: () => ipcRenderer.invoke("get-ollama-models"),
+
+  downloadModel: (model) => ipcRenderer.invoke('download-ollama-model', model),
+  onDLModelProgress: (callback) => ipcRenderer.on('download-model-progress', (event, data) => callback(data)),
+  abortModelDownload: () => ipcRenderer.invoke('abort-ollama-model-dl'),
+  removeModelDownloadProgress: (callback) => ipcRenderer.removeListener('download-model-progress', callback),
 });
 
 // Config
