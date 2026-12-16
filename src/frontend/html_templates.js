@@ -58,7 +58,7 @@ function ollamaDetectedHTML() {
 
         <p id="download-error" class="download-error" style="display: none; margin-top: 0.5rem; margin-bottom: 0.5rem;"></p>
 
-        <button id="dl-ollama-model" class="btn btn-secondary" style="display: none">Download Model</button>
+        <button id="dl-ollama-model" class="btn btn-secondary" style="display: none; margin-top: 4px">Download Model</button>
         <div style='margin-top: 1.5em;'>
           <p id="dl-text" style="display: none; padding-top: 0; color: #eff1f3; font-size: 1.2rem;"><strong>Downloading...</strong></p>
           <p id="ollama-dl-progress-text"></p>
