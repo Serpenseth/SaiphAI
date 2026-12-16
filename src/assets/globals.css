@@ -51,16 +51,15 @@ p {
 
 select {
   background: transparent;
-  border: 1px solid rgba(196, 217, 220, 0.2);
+  border: none;
   border-radius: 4px;
-  margin-left: 12px;
-  height: 34px;
+  height: 24px;
   color: var(--text-primary);
-  padding: 0.25rem;
   font-size: 0.8rem;
   font-weight: 550;
-  min-width: 90px;
+  width: 120px;
   max-width: 250px;
+  text-overflow: ellipsis;
 }
 
 select > option {
