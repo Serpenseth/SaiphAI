@@ -34,6 +34,13 @@ function registerHoverOffEvent(element, fn, abortSignal) {
     }
 }
 
+function registerChangeEvent(element, fn, abortSignal) {
+    const el = getElement(element);
+    if (el) {
+        el.addEventListener('change', fn, { signal: abortSignal });
+    }
+}
+
 function registerContextMenuEvent(element, fn) {
     const el = getElement(element);
     if (el) {
@@ -47,4 +54,5 @@ export {
     registerDocumentClickEvent,
     registerHoverOnEvent,
     registerHoverOffEvent,
+    registerChangeEvent,
 };
