@@ -1,7 +1,5 @@
 import { getElement } from "./dom_query.js";
 
-//== Registration functions ==//
-
 function registerClickEvent(element, fn, abortSignal) {
     const el = getElement(element);
     if (el) {
@@ -48,6 +46,27 @@ function registerContextMenuEvent(element, fn) {
     }
 }
 
+function registerMouseDownEvent(element, fn) {
+    const el = getElement(element);
+    if (el) {
+        el.addEventListener('mousedown', fn);
+    }
+}
+
+function registerMouseUpEvent(element, fn) {
+    const el = getElement(element);
+    if (el) {
+        el.addEventListener('mouseup' fn);
+    }
+}
+
+function registerMouseMoveEvent(element, fn) {
+    const el = getElement(element);
+    if (el) {
+        el.addEventListener('mousemove', fn);
+    }
+}
+
 export {
     registerClickEvent,
     registerInputEvent,
@@ -55,4 +74,7 @@ export {
     registerHoverOnEvent,
     registerHoverOffEvent,
     registerChangeEvent,
+    registerMouseDownEvent,
+    registerMouseUpEvent,
+    registerMouseMoveEvent,
 };
