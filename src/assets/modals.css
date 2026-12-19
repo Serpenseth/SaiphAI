@@ -140,7 +140,7 @@
 .model-card {
   background: rgba(26, 116, 158, 0.02);
   border: 1.5px solid rgba(96, 170, 206, 0.3);
-  border-radius: 18px;
+  border-radius: 32px;
   padding: 2.5rem 1rem;
   cursor: pointer;
   transition: all 0.1s ease-in-out;
@@ -194,7 +194,7 @@
   white-space: nowrap;
 }
 
-.ollama-download-card {
+.os-card {
   display: flex;
   justify-content: center;
   text-align: center;
@@ -202,7 +202,7 @@
   flex-direction: column;
   width: 64px;
   height: 64px;
-  padding: 4.5em;
+  padding: 5em;
 }
 
 .sub-msg {
