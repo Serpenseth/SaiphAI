@@ -1,8 +1,9 @@
 import { welcomeModalHTML } from "./html_templates.js";
 import { createModal } from "./ui_helpers.js";
-import { registerClickEvent, removeClickEvent } from "./events_handler.js";
-import { toggleVisibility, removeElement } from "./dom_query.js";
+import { registerClickEvent } from "./events_handler.js";
+import { toggleVisibility, showElement, removeElement } from "./dom_query.js";
 import { OllamaDetected } from "./OllamaDetected.js";
+import { FrameworkSelection } from "./FrameworkSelection.js";
 
 class Intro {
   constructor() {
@@ -25,17 +26,20 @@ class Intro {
     try { models = await window.ollamaAPI.getModels() }
     catch(_) {};
 
-    new OllamaDetected(models)
-      .create()
-      .show(true);
-
-    /*
-    models ?
-      OllamaDetected.show(models)
-      : FrameworkSelection.show();
-    */
-
     this._destroy();
+    if (models) {
+      new OllamaDetected(models)
+        .create()
+        .setupInputEvent()
+        .setupClickEvents()
+        .show();
+    }
+    else {
+      new FrameworkSelection()
+        .create()
+        .setupClickEvents()
+        .show();
+    }
   }
 
   setupClickEvents() {
@@ -48,10 +52,9 @@ class Intro {
   }
 
   _destroy() {
-    removeClickEvent("btn-get-started", this.handleGetStartedClick);
-    removeElement("welcome-modal");
     this.abortController.abort();
     this.abortController = null;
+    removeElement("welcome-modal");
   }
 }
 
