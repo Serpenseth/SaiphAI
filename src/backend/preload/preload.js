@@ -11,6 +11,31 @@ contextBridge.exposeInMainWorld("ollamaAPI", {
   onDLModelProgress: (callback) => ipcRenderer.on('download-model-progress', (event, data) => callback(data)),
   abortModelDownload: () => ipcRenderer.invoke('abort-ollama-model-dl'),
   removeModelDownloadProgress: (callback) => ipcRenderer.removeListener('download-model-progress', callback),
+
+  launchOllama: () => ipcRenderer.invoke("launch-ollama"),
+  onOllamaStdout: (callback) => {
+    const listener = (_, text) => callback(text);
+    ipcRenderer.on('ollama:stdout', listener);
+    return () => ipcRenderer.removeListener('ollama:stdout', listener);
+  },
+  onOllamaStderr: (callback) => {
+    const listener = (_, text) => callback(text);
+    ipcRenderer.on('ollama:stderr', listener);
+    return () => ipcRenderer.removeListener('ollama:stderr', listener);
+  },
+  onOllamaError: (callback) => {
+    const listener = (_, text) => callback(text);
+    ipcRenderer.on('ollama:failure', listener);
+    return () => ipcRenderer.removeListener('ollama:failure', listener);
+  },
+  removeLaunchOllama: () => ipcRenderer.removeAllListeners("launch-ollama"),
+});
+
+// OpenAI
+contextBridge.exposeInMainWorld("openaiAPI", {
+  sendChat: (message, model) => ipcRenderer.invoke("send-openai-chat", message, model),
+  isApiKeyValid: (key) => ipcRenderer.invoke("is-openai-key-valid", key),
+  getModels: () => ipcRenderer.invoke("get-openai-models"),
 });
 
 // Config
@@ -30,7 +55,7 @@ contextBridge.exposeInMainWorld("envAPI", {
 });
 
 // Other
-contextBridge.exposeInMainWorld("utilities", {
+contextBridge.exposeInMainWorld("utilitiesAPI", {
   getPlatform: () => ipcRenderer.invoke("get-platform"),
   createHash: (content) => ipcRenderer.invoke("create-hash", content),
 });
