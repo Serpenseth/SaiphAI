@@ -13,7 +13,11 @@ const supportsVision = async (event, model) => {
 }
 
 const getModels = async () => {
-  return await OllamaInstance.getInstalledModels();
+  let models;
+  try { models = await OllamaInstance.getInstalledModels() }
+  catch(_) {}
+
+  return models;
 }
 
 const downloadModel = async (event, modelName) => {
