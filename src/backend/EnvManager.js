@@ -10,9 +10,11 @@ const EnvPathHandler = {
   },
 
   getEnvPath(configPath) {
+    /* Adds "-nodejs\\Config" on Windows test machine,
+     * so if it does that on user's machine as well, remove it. */
     let path = configPath.replace('-nodejs\\Config', '');
-    path = `${path}\\.env`;
-
+    path = path.replaceAll("\\", "/");
+    path = `${path}/.env`;
     return path;
   },
 }
@@ -125,6 +127,3 @@ const EnvManager = {
 }
 
 module.exports = { EnvManager };
-
-
-
