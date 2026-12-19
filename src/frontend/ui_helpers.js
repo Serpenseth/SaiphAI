@@ -16,10 +16,10 @@ function populateSelector(selectorElement, models, selectedModel) {
   const options = models
     .map(m => {
       const s = document.createElement('option');
-      s.value = m.name;
-      s.textContent = m.name;
+      s.value = m.name || m.id;
+      s.textContent = m.name || m.id;
 
-      if (m.name === selectedModel) {
+      if ((m.name || m.id) === selectedModel) {
         s.selected = true;
       }
 
@@ -28,7 +28,6 @@ function populateSelector(selectorElement, models, selectedModel) {
 
   getElement(selectorElement).replaceChildren(...options);
 }
-
 
 function setDownloadingState(state, downloadButton, progressTextEl, abortButtonEl, errorElement, error, extraFn) {
   switch(state) {
