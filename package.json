@@ -3,7 +3,7 @@
   "productName": "SaiphAI",
   "author": "Serpenseth",
   "version": "3.0.0-beta",
-  "description": "AI coding assistant with OpenAI and Ollama support",
+  "description": "AI coding assistant with Ollama and OpenAI support",
   "main": "./src/backend/index.js",
   "scripts": {
     "start": "electron .",
